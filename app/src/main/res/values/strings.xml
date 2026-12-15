@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">PlayTube</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="continue_local_mode">Continue without Sign-In</string>
+    <string name="sign_in_google_sync">Sign in with Google to Sync</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shorts">Shorts</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_subscriptions">Subscriptions</string>
+    <string name="nav_you">You</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_search">Search videos</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_play_pause">Play or pause</string>
+    <string name="cd_pip">Picture-in-Picture</string>
+    <string name="cd_fullscreen">Toggle fullscreen</string>
+    <string name="cd_download">Download video</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "PlayTube",
+  "description": "Ad-free video streaming app with up to 8x playback speed, background audio, Picture-in-Picture, offline downloads up to 4K, playlists, channels, watch history, Google Sign-In, and full dark/light settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

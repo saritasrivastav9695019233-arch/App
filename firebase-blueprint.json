@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and creator channel metadata owned by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Authenticated user UID." },
+        "displayName": { "type": "string", "description": "Google account display name." },
+        "channelName": { "type": "string", "description": "Created channel display name." },
+        "channelHandle": { "type": "string", "description": "Channel handle starting with @." },
+        "channelDescription": { "type": "string", "description": "Channel bio description." },
+        "avatarUrl": { "type": "string", "description": "Profile avatar URL." },
+        "channelCreated": { "type": "boolean", "description": "Whether user has created a channel." },
+        "subscriberCount": { "type": "integer", "description": "Channel subscriber count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "channelName", "channelHandle", "channelDescription", "avatarUrl", "channelCreated", "subscriberCount", "createdAt", "updatedAt"]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "A channel subscription owned by the user.",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "handle": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "subscriberText": { "type": "string" },
+        "notificationLevel": { "type": "string", "enum": ["ALL", "PERSONALIZED", "NONE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "channelName", "handle", "avatarUrl", "subscriberText", "notificationLevel", "createdAt", "updatedAt"]
+    },
+    "HistoryRecord": {
+      "title": "HistoryRecord",
+      "description": "A watched video entry in user watch history.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "title": { "type": "string" },
+        "channelName": { "type": "string" },
+        "channelId": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "durationText": { "type": "string" },
+        "positionMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "title", "channelName", "channelId", "thumbnailUrl", "durationText", "positionMs", "durationMs", "createdAt", "updatedAt"]
+    },
+    "PlaylistRecord": {
+      "title": "PlaylistRecord",
+      "description": "A user-managed video playlist.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PRIVATE", "PUBLIC", "UNLISTED"] },
+        "videoIds": { "type": "array", "description": "Ordered list of video IDs in playlist (max 200)." },
+        "thumbnailUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "description", "visibility", "videoIds", "thumbnailUrl", "createdAt", "updatedAt"]
+    },
+    "LikedVideoRecord": {
+      "title": "LikedVideoRecord",
+      "description": "A video liked by the user.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "title": { "type": "string" },
+        "channelName": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "title", "channelName", "thumbnailUrl", "createdAt", "updatedAt"]
+    },
+    "UploadedVideoRecord": {
+      "title": "UploadedVideoRecord",
+      "description": "A video or Short uploaded by the user to their channel.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "videoUri": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "shortVideo": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "UNLISTED", "PRIVATE"] },
+        "views": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "videoUri", "thumbnailUrl", "shortVideo", "visibility", "views", "createdAt", "updatedAt"]
+    },
+    "CommentRecord": {
+      "title": "CommentRecord",
+      "description": "A comment authored by the user on a video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "text": { "type": "string" },
+        "likes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "authorName", "authorAvatar", "text", "likes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's profile and creator channel details."
+    },
+    "/users/{userId}/subscriptions/{channelId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "Channels the user has subscribed to."
+    },
+    "/users/{userId}/history/{videoId}": {
+      "schema": { "$ref": "#/entities/HistoryRecord" },
+      "description": "User's watched videos and resume timestamps."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/PlaylistRecord" },
+      "description": "User's custom playlists and Watch Later."
+    },
+    "/users/{userId}/likedVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/LikedVideoRecord" },
+      "description": "User's liked videos."
+    },
+    "/users/{userId}/uploads/{uploadId}": {
+      "schema": { "$ref": "#/entities/UploadedVideoRecord" },
+      "description": "Videos and Shorts published to the user's channel."
+    },
+    "/users/{userId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/CommentRecord" },
+      "description": "Comments posted by the user."
+    }
+  }
+}
